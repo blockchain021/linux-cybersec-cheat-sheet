@@ -1,8 +1,8 @@
 # Linux & Bash Cheat Sheet for Cyber Security 🛡️
 
-[![Linux](https://shields.io)](https://linux.org)
-[![Debian](https://shields.io)](https://debian.org)
-[![Security](https://shields.io)](https://github.com)
+[Linux](https://shields.io)](https://linux.org)
+[Debian](https://shields.io)](https://debian.org)
+[Security](https://shields.io)](https://github.com)
 
 A personal, highly organized repository designed to document essential Linux commands, Bash scripting techniques, and networking concepts. Built specifically for Cyber Security studies, penetration testing laboratories, and daily system administration tasks.
 
