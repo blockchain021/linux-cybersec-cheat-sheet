@@ -40,24 +40,28 @@ Garante que você saiba exatamente onde está pisando no mapa do sistema operaci
 tryhackme@linux1:~/Documents$ pwd
 /home/ubuntu/Documents
 Utilidade: Se você achar um diretório importante, use o pwd para pegar o caminho absoluto exato para conseguir voltar ali depois via cd.
+``````
 
+```bash
 2. ls (Listing)
 Lista o conteúdo do diretório atual. Mostra quais pastas e arquivos estão disponíveis ali.
-
-Bash
+````
+````Bash
 tryhackme@linux1:~$ ls
 'Important Files'  'My Documents'   Notes   Pictures
 Pro Tip: Você pode listar o conteúdo de outra pasta sem precisar ir até ela passando o caminho: ls Pictures ou ls /var/log/.
 
 3. cd (Change Directory)
 Serve para você navegar e se movimentar entre as pastas do sistema.
+``````
 
-Bash
+```Bash
 cd Pictures
 4. cat (Concatenate)
 Exibe na tela o conteúdo de um arquivo de texto, log ou script.
+``````
 
-Bash
+````Bash
 tryhackme@linux1:~/Documents$ cat todo.txt
 Here's something important for me to do later!
 Foco em CyberSec: Arquivos de texto em servidores são minas de ouro. É com o cat que você vai ler arquivos de configuração expostos, caçar senhas esquecidas em arquivos .txt, chaves SSH ou capturar as flags dos desafios.
