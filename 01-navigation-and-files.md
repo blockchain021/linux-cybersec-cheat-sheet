@@ -43,7 +43,7 @@ tryhackme@linux1:~/Documents$ pwd
 ````
 - Utilidade: Se você achar um diretório importante, use o pwd para pegar o caminho absoluto exato para conseguir voltar ali depois via cd.
 
-``````
+
 ```bash
 2. ls (Listing)
 Lista o conteúdo do diretório atual. Mostra quais pastas e arquivos estão disponíveis ali.
@@ -106,4 +106,7 @@ Pro Tip (Deletar pastas): O rm puro só apaga arquivos. Se você tentar apagar u
 
 ````Bash
 tryhackme@linux1:~$ rm -rf ferramentas_loot
+
+````
+- Foco em CyberSec: O comando rm (ou rm -rf) é muito utilizado na fase de pós-exploração para limpar os seus rastros (evitar que os administradores descubram que você invadiu a máquina apagando os scripts que você subiu).
 
