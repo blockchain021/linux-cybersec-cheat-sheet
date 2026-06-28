@@ -45,9 +45,6 @@ Utilidade: Se você achar um diretório importante, use o pwd para pegar o camin
 ```bash
 2. ls (Listing)
 Lista o conteúdo do diretório atual. Mostra quais pastas e arquivos estão disponíveis ali.
-
-````
-````Bash
 tryhackme@linux1:~$ ls
 'Important Files'  'My Documents'   Notes   Pictures
 Pro Tip: Você pode listar o conteúdo de outra pasta sem precisar ir até ela passando o caminho: ls Pictures ou ls /var/log/.
@@ -56,10 +53,10 @@ Pro Tip: Você pode listar o conteúdo de outra pasta sem precisar ir até ela p
 ````Bash
 3. cd (Change Directory)
 Serve para você navegar e se movimentar entre as pastas do sistema.
+cd Pictures
 
 ``````
 ```Bash
-cd Pictures
 4. cat (Concatenate)
 Exibe na tela o conteúdo de um arquivo de texto, log ou script.
 
