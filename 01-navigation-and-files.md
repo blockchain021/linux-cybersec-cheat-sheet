@@ -83,9 +83,7 @@ Foco em CyberSec: No Linux, qualquer arquivo ou pasta que começa com um ponto (
 
 ````
 ### Serve para criar uma pasta (diretório) nova no sistema.
-````
 
-````
 ````Bash
 tryhackme@linux1:~$ mkdir ferramentas_loot
 
