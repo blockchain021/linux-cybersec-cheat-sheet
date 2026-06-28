@@ -35,6 +35,7 @@ Para se mover pelo sistema alvo de forma eficiente sem depender de cliques, quat
 
 ### 1. `pwd` (Print Working Directory)
 Garante que você saiba exatamente onde está pisando no mapa do sistema operacional.
+
 ```bash
 tryhackme@linux1:~/Documents$ pwd
 /home/ubuntu/Documents
