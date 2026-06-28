@@ -85,11 +85,20 @@ Foco em CyberSec: No Linux, qualquer arquivo ou pasta que começa com um ponto (
 ### Serve para criar uma pasta (diretório) nova no sistema.
 
 ````Bash
+6. mkdir (Make Directory)
+Serve para criar uma pasta (diretório) nova no sistema.
 tryhackme@linux1:~$ mkdir ferramentas_loot
 
 ``````
 ````Bash
+7. rm (Remove)
+Serve para deletar arquivos.
 tryhackme@linux1:~$ rm todo.txt
+
+````
+Atenção Máxima: O Linux não tem "Lixeira". Apagou com o rm, sumiu.
+
+Pro Tip (Deletar pastas): O rm puro só apaga arquivos. Se você tentar apagar uma pasta, ele vai dar erro. Para apagar uma pasta e tudo o que estiver dentro dela de forma forçada, use a flag recursiva -rf:
 
 ````
 ````Bash
