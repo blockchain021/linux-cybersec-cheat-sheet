@@ -39,7 +39,9 @@ Garante que você saiba exatamente onde está pisando no mapa do sistema operaci
 ```bash
 tryhackme@linux1:~/Documents$ pwd
 /home/ubuntu/Documents
-Utilidade: Se você achar um diretório importante, use o pwd para pegar o caminho absoluto exato para conseguir voltar ali depois via cd.
+
+````
+- Utilidade: Se você achar um diretório importante, use o pwd para pegar o caminho absoluto exato para conseguir voltar ali depois via cd.
 
 ``````
 ```bash
@@ -78,7 +80,7 @@ drwxr-xr-x  5 tryhackme tryhackme 4096 Jun 27 23:15 ..
 -rw-rw-r--  1 tryhackme tryhackme    0 Jun 27 23:15 todo.txt
 
 ````
-Foco em CyberSec: No Linux, qualquer arquivo ou pasta que começa com um ponto (.) fica oculto (ex: .hidden_flag ou .bash_history). Atacantes costumam esconder ferramentas e scripts maliciosos usando essa técnica. Sempre use **ls -la para fazer o reconhecimento de uma pasta**.
+- Foco em CyberSec: No Linux, qualquer arquivo ou pasta que começa com um ponto (.) fica oculto (ex: .hidden_flag ou .bash_history). Atacantes costumam esconder ferramentas e scripts maliciosos usando essa técnica. Sempre use **ls -la para fazer o reconhecimento de uma pasta**.
 ````
 
 ````
@@ -89,18 +91,19 @@ Foco em CyberSec: No Linux, qualquer arquivo ou pasta que começa com um ponto (
 Serve para criar uma pasta (diretório) nova no sistema.
 tryhackme@linux1:~$ mkdir ferramentas_loot
 
-``````
+````
+- Utilidade: Essencial para organizar o seu ambiente de trabalho durante um teste. Você pode criar uma pasta exclusiva para baixar seus scripts de enumeração ou para salvar os arquivos ("loot") que você capturou do alvo.
+
 ````Bash
 7. rm (Remove)
 Serve para deletar arquivos.
 tryhackme@linux1:~$ rm todo.txt
 
 ````
-Atenção Máxima: O Linux não tem "Lixeira". Apagou com o rm, sumiu.
+- Atenção Máxima: O Linux não tem "Lixeira". Apagou com o rm, sumiu.
 
 Pro Tip (Deletar pastas): O rm puro só apaga arquivos. Se você tentar apagar uma pasta, ele vai dar erro. Para apagar uma pasta e tudo o que estiver dentro dela de forma forçada, use a flag recursiva -rf:
 
-````
 ````Bash
 tryhackme@linux1:~$ rm -rf ferramentas_loot
 
