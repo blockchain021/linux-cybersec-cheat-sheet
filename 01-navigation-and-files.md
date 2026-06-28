@@ -34,3 +34,11 @@ Garante que você saiba exatamente onde está pisando no mapa do sistema operaci
 ```bash
 tryhackme@linux1:~/Documents$ pwd
 /home/ubuntu/Documents
+
+````
+- Utilidade: Se você achar um diretório importante, use o pwd para pegar o caminho absoluto exato para conseguir voltar ali depois via cd /caminho/completo.
+
+tryhackme@linux1:~$ ls
+'Important Files'  'My Documents'   Notes   Pictures
+
+Pro Tip: Você pode listar o conteúdo de outra pasta sem precisar ir até ela: ls /var/log/.
