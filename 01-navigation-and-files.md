@@ -63,3 +63,33 @@ tryhackme@linux1:~/Documents$ cat todo.txt
 Here's something important for me to do later!
 Foco em CyberSec: Arquivos de texto em servidores são minas de ouro. É com o cat que você vai ler arquivos de configuração expostos, caçar senhas esquecidas em arquivos .txt, chaves SSH ou capturar as flags dos desafios.
 Pro Tip: Você pode ler um arquivo de longe passando o caminho completo: cat /home/ubuntu/Documents/todo.txt.
+
+
+``````
+````Bash
+### 5. `ls -la` (Listing com Flags Avançadas)
+O comando `ls` puro é bom, mas em CyberSec você precisa ver além da superfície. A flag `-l` mostra os detalhes em formato de lista (permissões, dono, tamanho) e a flag `-a` mostra **todos** os arquivos, incluindo os ocultos.
+```bash
+tryhackme@linux1:~$ ls -la
+drwxr-xr-x  2 tryhackme tryhackme 4096 Jun 27 23:15 .
+drwxr-xr-x  5 tryhackme tryhackme 4096 Jun 27 23:15 ..
+-rw-r--r--  1 tryhackme tryhackme  220 Jun 27 23:15 .bash_logout
+-rw-r--r--  1 tryhackme tryhackme   50 Jun 27 23:15 .hidden_flag
+-rw-rw-r--  1 tryhackme tryhackme    0 Jun 27 23:15 todo.txt
+
+````
+### Serve para criar uma pasta (diretório) nova no sistema.
+````
+
+````
+````Bash
+tryhackme@linux1:~$ mkdir ferramentas_loot
+
+``````
+````Bash
+tryhackme@linux1:~$ rm todo.txt
+
+````
+````Bash
+tryhackme@linux1:~$ rm -rf ferramentas_loot
+
