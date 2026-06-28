@@ -67,9 +67,8 @@ Pro Tip: Você pode ler um arquivo de longe passando o caminho completo: cat /ho
 
 ``````
 ````Bash
-### 5. `ls -la` (Listing com Flags Avançadas)
+5. `ls -la` (Listing com Flags Avançadas)
 O comando `ls` puro é bom, mas em CyberSec você precisa ver além da superfície. A flag `-l` mostra os detalhes em formato de lista (permissões, dono, tamanho) e a flag `-a` mostra **todos** os arquivos, incluindo os ocultos.
-```bash
 tryhackme@linux1:~$ ls -la
 drwxr-xr-x  2 tryhackme tryhackme 4096 Jun 27 23:15 .
 drwxr-xr-x  5 tryhackme tryhackme 4096 Jun 27 23:15 ..
