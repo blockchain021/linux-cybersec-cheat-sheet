@@ -78,6 +78,10 @@ drwxr-xr-x  5 tryhackme tryhackme 4096 Jun 27 23:15 ..
 -rw-rw-r--  1 tryhackme tryhackme    0 Jun 27 23:15 todo.txt
 
 ````
+Foco em CyberSec: No Linux, qualquer arquivo ou pasta que começa com um ponto (.) fica oculto (ex: .hidden_flag ou .bash_history). Atacantes costumam esconder ferramentas e scripts maliciosos usando essa técnica. Sempre use ls -la para fazer o reconhecimento de uma pasta.
+````
+
+````
 ### Serve para criar uma pasta (diretório) nova no sistema.
 ````
 
