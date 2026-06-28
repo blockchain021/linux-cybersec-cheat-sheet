@@ -56,12 +56,9 @@ Serve para você navegar e se movimentar entre as pastas do sistema.
 cd Pictures
 
 ``````
-```Bash
+````Bash
 4. cat (Concatenate)
 Exibe na tela o conteúdo de um arquivo de texto, log ou script.
-
-``````
-````Bash
 tryhackme@linux1:~/Documents$ cat todo.txt
 Here's something important for me to do later!
 Foco em CyberSec: Arquivos de texto em servidores são minas de ouro. É com o cat que você vai ler arquivos de configuração expostos, caçar senhas esquecidas em arquivos .txt, chaves SSH ou capturar as flags dos desafios.
