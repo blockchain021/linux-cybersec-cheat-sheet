@@ -1,25 +1,29 @@
-## Levando em consideração estudos do THM (Linux Fundamentals Part 1)
+# 01 - Navegação e Arquivos (Linux Fundamentals)
 
-O Linux não é apenas um sistema operacional isolado, mas sim um termo guarda-chuva para vários sistemas baseados em **UNIX**. Por ser open-source, ele é extremamente leve e modular (o Ubuntu Server, por exemplo, consegue rodar liso com apenas 512MB de RAM).
+O Linux é consideravelmente mais leve e modular que sistemas como o Windows (o Ubuntu Server, por exemplo, consegue rodar liso com apenas 512MB de RAM). Por ser open-source, ele é a base da infraestrutura da internet e da segurança da informação.
 
-Na área de segurança e no mundo real, você vai trombar com o Linux controlando:
-* **Infraestrutura Web:** A esmagadora maioria dos servidores e sites que você ataca ou defende.
+## Onde o Linux é Utilizado?
+Na área de CyberSec e no mundo real, você vai trombar com o Linux controlando:
+* **Infraestrutura Web:** A esmagadora maioria dos servidores e sites que você vai analisar ou atacar.
 * **Sistemas Embarcados:** Painéis de carros, roteadores e dispositivos IoT.
 * **PoS (Point of Sale):** Caixas registradoras e terminais de pagamento.
 * **Sistemas Críticos:** Controladores de semáforos e sensores industriais.
+
+### Sabores do Linux (Distros)
+O nome "Linux" é um termo guarda-chuva para sistemas baseados em **UNIX**. Como o código é aberto, existem distribuições (distros) para todas as necessidades. **Ubuntu** e **Debian** são as mais comuns pela sua versatilidade, podendo rodar tanto como servidores de aplicações quanto como desktops completos.
 
 ---
 
 ## Primeiros Passos no Terminal (A Base de Tudo)
 
-Muitas vezes, ao conseguir acesso a uma máquina Linux durante um Pentest, você **não terá uma interface gráfica (GUI)**. Todo o seu trabalho será puramente baseado em texto através do **Terminal**.
+Ao conseguir acesso a uma máquina alvo em um Pentest ou CTF, você **não terá uma interface gráfica (GUI)**. Todo o seu trabalho será puramente baseado em texto através do **Terminal**.
 
 ### Comandos de Reconhecimento Inicial
 
 | Comando | O que faz | Exemplo Prático | Aplicação em CyberSec |
 | :--- | :--- | :--- | :--- |
-| **`whoami`** | Mostra o usuário atual logado. | `whoami` | Saber o seu nível de privilégio atual no alvo (ex: se você é usuário comum ou `root`). |
-| **`echo`** | Printa um texto na tela (como o `print` do Python). | `echo "Hello Friend!"` | Usado para exibir mensagens em scripts ou testar variáveis de ambiente. |
+| `whoami` | Mostra o usuário atual logado. | `whoami` | Saber o seu nível de privilégio no alvo (ex: se você é usuário comum ou `root`). |
+| `echo` | Printa um texto na tela (como o `print` do Python). | `echo "Hello Friend!"` | Usado para exibir mensagens em scripts ou injetar textos. |
 
 > 💡 **Nota de Sintaxe:** Ao usar o `echo`, se o seu texto tiver espaços, envolva-o sempre em aspas duplas: `echo "Texto com espaco"`. Se for uma palavra única, as aspas são opcionais.
 
@@ -27,14 +31,34 @@ Muitas vezes, ao conseguir acesso a uma máquina Linux durante um Pentest, você
 
 ## Interagindo com o Sistema de Arquivos
 
-Para se mover pelo sistema alvo de forma eficiente sem se perder, quatro comandos formam a sua base de movimentação:
+Para se mover pelo sistema alvo de forma eficiente sem depender de cliques, quatro comandos formam a sua base:
 
 ### 1. `pwd` (Print Working Directory)
 Garante que você saiba exatamente onde está pisando no mapa do sistema operacional.
 ```bash
 tryhackme@linux1:~/Documents$ pwd
 /home/ubuntu/Documents
+Utilidade: Se você achar um diretório importante, use o pwd para pegar o caminho absoluto exato para conseguir voltar ali depois via cd.
 
-````
-- Utilidade: Se você achar um diretório importante, use o pwd para pegar o caminho absoluto exato para conseguir voltar ali depois via cd /caminho/completo.
+2. ls (Listing)
+Lista o conteúdo do diretório atual. Mostra quais pastas e arquivos estão disponíveis ali.
 
+Bash
+tryhackme@linux1:~$ ls
+'Important Files'  'My Documents'   Notes   Pictures
+Pro Tip: Você pode listar o conteúdo de outra pasta sem precisar ir até ela passando o caminho: ls Pictures ou ls /var/log/.
+
+3. cd (Change Directory)
+Serve para você navegar e se movimentar entre as pastas do sistema.
+
+Bash
+cd Pictures
+4. cat (Concatenate)
+Exibe na tela o conteúdo de um arquivo de texto, log ou script.
+
+Bash
+tryhackme@linux1:~/Documents$ cat todo.txt
+Here's something important for me to do later!
+Foco em CyberSec: Arquivos de texto em servidores são minas de ouro. É com o cat que você vai ler arquivos de configuração expostos, caçar senhas esquecidas em arquivos .txt, chaves SSH ou capturar as flags dos desafios.
+
+Pro Tip: Você pode ler um arquivo de longe passando o caminho completo: cat /home/ubuntu/Documents/todo.txt.
