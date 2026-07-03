@@ -1,4 +1,4 @@
-# 01 - Navegação e Arquivos (Linux Fundamentals)
+# 01 - Navegação e manipulação do sistema de arquivos
 
 O Linux é consideravelmente mais leve e modular que sistemas como o Windows (o Ubuntu Server, por exemplo, consegue rodar liso com apenas 512MB de RAM). Por ser open-source, ele é a base da infraestrutura da internet e da segurança da informação.
 
