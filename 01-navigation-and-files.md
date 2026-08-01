@@ -57,6 +57,13 @@ Pro Tip: Você pode listar o conteúdo de outra pasta sem precisar ir até ela p
 Serve para você navegar e se movimentar entre as pastas do sistema.
 cd Pictures
 
+cd nome_pasta/      # entra na pasta
+cd ..               # sobe um nível (volta pro pai)
+cd ../..            # sobe dois níveis
+cd ~                # vai direto pra sua pasta home (/home/kali)
+cd /                # vai pra raiz do sistema
+cd -                # volta pro último diretório que você estava (bem útil!)
+
 ``````
 ````Bash
 4. cat (Concatenate)
@@ -82,8 +89,117 @@ drwxr-xr-x  5 tryhackme tryhackme 4096 Jun 27 23:15 ..
 ````
 - Foco em CyberSec: No Linux, qualquer arquivo ou pasta que começa com um ponto (.) fica oculto (ex: .hidden_flag ou .bash_history). Atacantes costumam esconder ferramentas e scripts maliciosos usando essa técnica. Sempre use **ls -la para fazer o reconhecimento de uma pasta**.
 ````
+``d`` no início = é uma pasta (diretório)
+``-`` no início = é um arquivo comum
+``O`` resto (rwxr-xr-x) = permissões (quem pode ler, escrever, executar)
 
 ````
+## 5.5. Entendendo Permissões (`rwxr-xr-x`)
+
+Depois de rodar `ls -la`, você vai se deparar com uma string tipo `drwxr-xr-x` na frente de cada arquivo/pasta. Saber ler essa string é fundamental em CyberSec — é assim que você identifica arquivos mal configurados, chaves privadas expostas, ou scripts com permissão perigosa demais.
+
+### 5.5.1 Estrutura geral
+
+A string sempre segue o mesmo padrão: **1 caractere de tipo + 3 blocos de 3 caracteres.**
+
+```
+d rwx r-x r-x
+│ │   │   │
+│ │   │   └── Outros (Others) — qualquer outro usuário do sistema
+│ │   └────── Grupo (Group) — membros do grupo dono do arquivo
+│ └────────── Dono (User/Owner) — o usuário dono do arquivo
+└──────────── Tipo do arquivo (d = diretório, - = arquivo comum)
+```
+
+⚠️ **Ponto de atenção:** sempre conte de 3 em 3, começando depois do primeiro caractere (tipo). Não existe permissão "solta" — cada bloco tem sempre 3 posições, mesmo que alguma delas seja `-` (negada).
+
+### 5.5.2 O que cada letra dentro do bloco significa
+
+```
+r w x
+│ │ │
+│ │ └── execute — executar (se for programa/script) ou entrar (se for pasta)
+│ └──── write   — escrever/modificar/apagar
+└────── read    — ler o conteúdo
+```
+
+- **`r`** = permissão concedida
+- **`-`** = permissão negada naquele quesito específico
+
+### 5.5.3 Exemplo prático — comparando duas linhas reais
+
+```bash
+kali@kali:~$ ls -la
+drwxr-xr-x  2 kali kali 4096 Jul 30 18:01 .
+drwx------ 20 kali kali 4096 Aug  1 17:55 ..
+```
+
+**Linha 1 — `drwxr-xr-x` (o diretório atual, representado por `.`)**
+
+| Bloco | Quem | Permissões | Significado |
+|---|---|---|---|
+| `d` | — | — | É um diretório |
+| `rwx` | Dono (kali) | Ler, escrever, executar | Controle total |
+| `r-x` | Grupo (kali) | Ler, executar | Pode entrar e ver, **não pode modificar** |
+| `r-x` | Outros | Ler, executar | Mesma coisa: só leitura, sem alterar |
+
+**Linha 2 — `drwx------` (o diretório pai, representado por `..`)**
+
+| Bloco | Quem | Permissões | Significado |
+|---|---|---|---|
+| `d` | — | — | É um diretório |
+| `rwx` | Dono (kali) | Ler, escrever, executar | Controle total |
+| `---` | Grupo | Nenhuma | Zero acesso |
+| `---` | Outros | Nenhuma | Zero acesso |
+
+Esse segundo caso é típico da pasta `home` de um usuário (`/home/kali`) — só o dono consegue acessar, o que faz sentido já que é onde ficam arquivos pessoais, histórico de comandos e configs sensíveis.
+
+### 5.5.4 Por que isso importa em CyberSec
+
+Durante reconhecimento (recon) de um sistema, vale a pena ficar de olho em:
+
+```bash
+-rwxrwxrwx   # QUALQUER usuário pode ler, escrever E executar → configuração perigosa
+-rw-------   # só o dono lê/escreve → padrão esperado para arquivos sensíveis (chaves, senhas)
+```
+
+Exemplo real: uma chave privada SSH (`id_rsa`) **precisa** ter permissão `600` (equivalente a `-rw-------`). Se estiver mais aberta que isso, o próprio SSH recusa usar a chave — é um mecanismo de segurança do próprio sistema.
+
+### 5.5.5 Convertendo para o formato numérico (usado no `chmod`)
+
+Cada permissão individual tem um valor fixo:
+
+| Permissão | Valor |
+|---|---|
+| `r` (read) | 4 |
+| `w` (write) | 2 |
+| `x` (execute) | 1 |
+| `-` (nenhuma) | 0 |
+
+Soma-se os valores de cada bloco:
+
+```
+rwx = 4 + 2 + 1 = 7
+r-x = 4 + 0 + 1 = 5
+r-x = 4 + 0 + 1 = 5
+
+→ drwxr-xr-x  =  755
+```
+
+```
+rwx = 4 + 2 + 1 = 7
+--- = 0 + 0 + 0 = 0
+--- = 0 + 0 + 0 = 0
+
+→ drwx------  =  700
+```
+
+Esse número de 3 dígitos é o que você vai usar em comandos como `chmod 755 arquivo` ou `chmod 600 id_rsa` para alterar permissões diretamente pelo terminal.
+
+* **Foco em CyberSec:** ao invadir ou auditar um sistema, procurar por arquivos com permissões `777` (leitura/escrita/execução liberada pra todo mundo) é um dos primeiros passos de reconhecimento — geralmente indica configuração errada e ponto de entrada em potencial.
+
+-----
+
 ### Serve para criar uma pasta (diretório) nova no sistema.
 
 ````Bash
